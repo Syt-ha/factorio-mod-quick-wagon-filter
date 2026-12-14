@@ -12,16 +12,24 @@ Manually setting filters for each inventory slot in a wagon can be tedious and t
 
 ## How to Use
 
-1. Open the inventory of a cargo wagon in your train.
-2. Use the mod's window to choose an item.
-3. Click "Apply to this wagon" to set the chosen item as a filter for the current wagon.
-4. Alternatively, click "Apply to all wagons" to apply the filter to all wagons in the train.
+1. Open the inventory of a cargo wagon (Factorio 2.1).
+2. Pick an item in the mod's window. Tip: filter a single slot by hand first, the window picks it up automatically.
+3. Keep **Any quality** ticked to accept the item whatever its quality, or untick it to only accept the selected quality.
+4. Click **Apply to this wagon** or **Apply to all wagons** (every cargo wagon of the train).
+5. Use **Clear this wagon** or **Clear all wagons** to remove the filters.
+
+Slots that already hold a different item cannot be filtered; the mod tells you how many were skipped.
 
 ## Manual Installation
 
-1. Download the mod from [Mod Portal](https://mods.factorio.com/mod/quick-wagon-filter).
+1. Download the mod from the [Mod Portal](https://mods.factorio.com/mod/quick-wagon-filter) or from the [GitHub releases](https://github.com/Syt-ha/factorio-mod-quick-wagon-filter/releases).
 2. Place the downloaded ZIP file into the "mods" folder of your Factorio installation.
 3. Launch Factorio and enable the mod in the mod settings.
+
+## Development
+
+- Pushing a tag that matches `info.json` (e.g. `v0.3.0`) builds the mod zip on GitHub Actions and attaches it to a release.
+- `.luarc.json` configures the Lua language server; install [FMTK](https://marketplace.visualstudio.com/items?itemName=justarandomgeek.factoriomod-debug) in VS Code for the Factorio API types.
 
 ## Feedback and Contributions
 

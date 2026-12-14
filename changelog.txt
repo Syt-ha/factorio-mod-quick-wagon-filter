@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+Date: 2026-12-14
+  Features:
+    - Added an "Any quality" option, ticked by default (matches the pre-2.0 behaviour).
+    - Added "Clear this wagon" and "Clear all wagons" buttons.
+  Changes:
+    - Apply buttons are disabled until an item is selected (an empty picker no longer clears filters).
+    - The picker is pre-filled from the first filtered slot (not only slot 1): filter one slot by hand, then apply it everywhere.
+    - Re-applying a pre-filled filter keeps its quality comparator (e.g. "at least rare").
+    - The "slots not filtered" message is now printed in the chat, with proper plurals.
+---------------------------------------------------------------------------------------------------
 Version: 0.2.0
 Date: 2026-12-14
   Info:

@@ -1,0 +1,10 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "runtime.version": "Lua 5.2",
+    "diagnostics.globals": [
+        "script", "game", "defines", "storage", "prototypes", "settings",
+        "helpers", "rendering", "remote", "commands", "rcon", "log",
+        "serpent", "localised_print", "table_size"
+    ],
+    "workspace.checkThirdParty": false
+}
