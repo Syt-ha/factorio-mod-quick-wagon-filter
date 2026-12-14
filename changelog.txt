@@ -1,4 +1,17 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 2026-12-14
+  Info:
+    - Updated for Factorio 2.1.
+  Features:
+    - The item picker now supports quality.
+    - The picker is pre-filled with the wagon's current filter.
+    - Leaving the picker empty clears the filters.
+    - A message tells how many slots could not be filtered because they hold another item.
+  Bugfixes:
+    - Fixed a possible crash when the window already existed while opening a wagon.
+    - Filters now match the chosen quality instead of normal quality only.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.1
 Date: 27. 12. 2023
   Bugfixes:

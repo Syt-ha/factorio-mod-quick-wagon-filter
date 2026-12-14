@@ -1,7 +1,10 @@
 {
-    "name" : "quick-wagon-filter",
-    "factorio_version" : "1.1",
-    "version" : "0.1.1",
-    "title" : "Quick Wagon Filter",
-    "author" : "Sytha"
+    "name": "quick-wagon-filter",
+    "version": "0.2.0",
+    "title": "Quick Wagon Filter",
+    "author": "Sytha",
+    "factorio_version": "2.1",
+    "description": "Set the same item filter on every slot of a cargo wagon, or of every cargo wagon in the train, in one click.",
+    "homepage": "https://github.com/Syt-ha/factorio-mod-quick-wagon-filter",
+    "dependencies": ["base >= 2.1.0"]
 }
