@@ -1,0 +1,41 @@
+name: Release
+
+# Push a tag matching info.json's version (e.g. v0.3.0), or create a release
+# with that tag from the GitHub UI: the mod zip is built and attached to it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip
+        run: |
+          name=$(jq -r .name info.json)
+          version=$(jq -r .version info.json)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match info.json version v$version" >&2
+            exit 1
+          fi
+          # Factorio expects a single top-level folder named <name>_<version>
+          dir="${name}_${version}"
+          mkdir -p "dist/$dir"
+          cp -r info.json control.lua changelog.txt thumbnail.png LICENCE.md locale "dist/$dir/"
+          (cd dist && zip -qr "$dir.zip" "$dir")
+
+      # Works whether the release already exists (created from the GitHub UI) or not
+      - name: Publish zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
+          fi
